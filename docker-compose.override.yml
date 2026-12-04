@@ -1,0 +1,13 @@
+# Isolation override (auto-merged by `docker compose`).
+# Puts postgres + artex on an internal network with NO route to the internet or the
+# LAN. The container can start and serve the UI on 127.0.0.1, but cannot phone home
+# or reach any target until you deliberately remove this isolation.
+services:
+  postgres:
+    networks: [isolated]
+  artex:
+    networks: [isolated]
+
+networks:
+  isolated:
+    internal: true

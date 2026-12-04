@@ -1,0 +1,15 @@
+# Local practice lab: a deliberately vulnerable target on an internal network.
+# OWASP Juice Shop is ours, so testing it needs no external authorization and no
+# traffic ever leaves this machine. Published only on 127.0.0.1 so you can open it
+# in a browser; the internal network gives the container no route to the internet.
+services:
+  juice:
+    image: bkimminich/juice-shop:latest
+    networks: [lab]
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+networks:
+  lab:
+    name: artex_lab
+    internal: true
